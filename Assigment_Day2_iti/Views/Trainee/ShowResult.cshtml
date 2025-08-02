@@ -1,0 +1,28 @@
+﻿@model ShowResultViewModel
+@{
+    ViewData["Title"] = "ShowResult";
+}
+
+<h1>Show Result Trainee</h1>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <td>Trainee Name</td>
+            <td>Course Name</td>
+            <td>Degree</td>
+            <td>Pass Or Fail</td>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr style="color:@Model.Color;font-size:30px">
+            <td>@Model.TraineeName</td>
+            <td>@Model.CourseName</td>
+            <td>@Model.TraineeDegree</td>
+            <td>@Model.PassOrFail</td>
+        </tr>
+        
+
+    </tbody>
+</table>
+

@@ -1,0 +1,31 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "Details";
+    Layout = "_Layout";
+}
+
+<h1>Details</h1>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <td>id</td>
+            <td>Name</td>
+            <td>Degree</td>
+            <td>Min Degree</td>
+            <td>Hours</td>
+            <td>Department</td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Id</td>
+            <td>@Model.Name</td>
+            <td>@Model.Degree</td>
+            <td>@Model.MinDegree</td>
+            <td>@Model.Hours</td>
+            <td>@Model.Department.Name</td>
+        </tr>
+    </tbody>
+</table>
+<a asp-action="Index" asp-controller="Course" class="btn btn-success">Back</a>

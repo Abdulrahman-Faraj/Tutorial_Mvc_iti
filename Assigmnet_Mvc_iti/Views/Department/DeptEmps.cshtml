@@ -1,0 +1,43 @@
+﻿@model List<Department> 
+@{
+    ViewData["Title"] = "DeptEmps";
+}
+
+<h1>DeptEmps</h1>
+
+<select id="DeptId" name="DeptId" class="form form-control" onchange="GetEmps()">
+    @foreach(var deptitem in Model)
+    {
+        <option value="@deptitem.Id">@deptitem.Name</option>
+    }
+</select>
+<select id="Emps" name="Emps" class="form form-control">
+
+
+</select>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script>
+    function GetEmps(){
+        var deptid = document.getElementById("DeptId").value;
+        var empElement = document.getElementById("Emps");
+        empElement.innerHTML ="";
+        $.ajax({
+        url:"/Department/GetEmpsByDeptId/"+deptid,success: function (result)
+        {
+            //console.log(result);
+            // $("#div1").html(result);
+            console.log(result);
+            for(let emp of result)
+            {
+                empElement.innerHTML += "<option value='"+emp.id+"'>"+emp.name+"</option>";
+            }
+        }
+    })
+        
+        
+        
+        //console.log(deptid);
+    }
+</script>
+

@@ -1,0 +1,48 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "SaveCourse";
+    //SelectList deptlist = new SelectList(ViewBag.Department, "Id", "Name");
+    Layout = "_Layout";
+}
+
+<h1>New Course</h1>
+<form asp-action="SaveCourse" asp-controller="Course" method="post">
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="Degree"></label>
+        <input asp-for="Degree" class="form form-control" />
+        <span asp-validation-for="Degree" class="text-danger"></span>
+
+    </div>
+    <div>
+        <label asp-for="MinDegree"></label>
+        <input asp-for="MinDegree" class="form form-control" />
+        <span asp-validation-for="MinDegree" class="text-danger"></span>
+
+    </div>
+    <div>
+        <label asp-for="Hours"></label>
+        <input asp-for="Hours" class="form form-control" />
+        <span asp-validation-for="Hours" class="text-danger"></span>
+
+    </div>
+    @* <div> *@
+    @*     <label>Department</label> *@
+    @*     <select asp-items="deptlist" asp-for="DeptId" class="form form-control"> *@
+    @*         <option value="0">--select department--</option> *@
+    @*     </select> *@
+    @*     <span asp-validation-for="DeptId" class="text-danger"></span> *@
+
+    @* </div> *@
+    <input type="submit" value="Create" class="btn btn-success"/>
+</form>
+@section Scripts{
+@* <script src="~/lib/jquery/dist/jquery.min.js"></script> *@
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+

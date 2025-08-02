@@ -1,0 +1,66 @@
+﻿@model List<Employee>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Employee List</h1>
+
+<a asp-action="New" asp-controller="Employee">New Employee</a>
+<div id="div1" style="border:2px solid blue"></div>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <td>Id</td>
+            <td>Name</td>
+            <td>Salary</td>
+            <td>JobTitle</td>
+            <td>Address</td>
+            <td>ImageUrl</td>
+            <td>Department id</td>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            @foreach(var e in Model)
+            {
+                <tr>
+                <td>@e.Id</td>
+                <td>@e.Name</td>
+                <td>@e.Salary</td>
+                <td>@e.JobTitle</td>
+                <td>@e.Address</td>
+                <td>@e.ImageURL</td>
+                <td>@e.DeptId</td>
+                <td><a href="/Employee/Edit/@e.Id">Edit</a></td>
+                <td><a href="/Employee/_EmpCardPartialView/@e.Id" onclick="GetEmpData(@e.Id)">Details</a></td>
+                <td><a asp-action="Delete" asp-route-id="@e.Id" class="text-danger">Delete</a></td>
+
+                </tr>
+            }
+         
+        </tr>
+    </tbody>
+</table>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script>
+    function GetEmpData(EmpId)
+    {
+    event.preventDefault();
+    //Ajax call endpoint
+    $.ajax({
+        url:"Employee/_EmpCardPartialView/"+EmpId,success: function (result)
+        {
+            //console.log(result);
+            $("#div1").html(result);
+        }
+    })
+    }
+
+</script>
+
+
+
+
+
+

@@ -1,0 +1,11 @@
+﻿@inject Assigmnet_Mvc_iti.Repository.IDepartmentRepository deptRepo
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<h2>Id from Controller @ViewBag.id</h2>
+<hr />
+<h3>Id from View @deptRepo.id</h3>
+

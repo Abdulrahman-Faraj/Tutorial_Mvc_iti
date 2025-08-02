@@ -1,0 +1,30 @@
+﻿@model ShowCourseResultViewModel
+@{
+ViewData["Title"] = "ShowCourseResult";
+}
+
+<h1>Show Course Result </h1>
+@* <h2>@Model.CourseName   Degree For Pass = @Model.MinDegree</h2> *@
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <td>Trainee Name</td>
+            <td>Trainee Degree</td>
+            <td>Pass Or Fail</td>
+        </tr>
+
+    </thead>
+    <tbody>
+        @foreach(var t in Model.CourseTrainee)
+        {
+            <tr style="color:@t.color">
+                <td>@t.TraineeName</td>
+                <td>@t.TraineeDegree</td>
+                <td>@t.PassOrFail</td>
+            </tr>
+        }
+      
+    </tbody>
+</table>
+

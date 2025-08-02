@@ -1,0 +1,55 @@
+﻿@model List<Course>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_Layout";
+}
+
+<h1>Courses</h1>
+@using (Html.BeginForm()) 
+{ 
+    <p> Find by Name: @Html.TextBox("Searchsort",ViewBag.CurrentFilter as string) 
+        <input type="submit" value="Search"/> 
+    </p>
+
+} 
+@* <form asp-action="Index" asp-controller="Course" class="form form-control" >  *@
+@*      <label>Find by Name:</label>  *@
+@*      <input type="text" id="Searchsort" name="Searchsort"  />  *@
+
+@*      <input type="submit" value="Search"/>  *@
+@*  </form>  *@
+<a asp-action="AddCourse" asp-controller="Course" class="btn btn-success">New</a>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <td>id</td>
+            @* <td><a asp-action="Index" asp-controller="Course">Name</a></td> *@
+            <td>@Html.ActionLink("Name", "Index", new { sortorder = ViewBag.NameSortParm, currentfilter = ViewBag.CurrentFilter })</td>
+            <td>Degree</td>
+            <td>Min Degree</td>
+            <td>@Html.ActionLink("Hour", "Index", new { sortorder = ViewBag.hourSortParm, currentfilter = ViewBag.CurrentFilter })</td>
+            <td></td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-controller="Course" asp-route-id="@c.Id">@c.Id</a></td>
+                <td>@c.Name</td>
+                <td>@c.Degree</td>
+                <td>@c.MinDegree</td>
+                <td>@c.Hours</td>
+                <td><a asp-action="ShowCourseResult" asp-controller="Trainee" asp-route-id="@c.Id">Show Trainees</a></td>
+            </tr>
+        }
+
+    </tbody>
+
+
+
+</table>
+<br />
+@* Page @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) of @Model.PageCount *@
+@* @Html.PagedListPager(Model, page => Url.Action("Index", *@
+@*         new { page, sortOrder = ViewBag.CurrentSort, currentFilter = ViewBag.CurrentFilter })) *@

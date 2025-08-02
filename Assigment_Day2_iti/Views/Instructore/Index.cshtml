@@ -1,0 +1,33 @@
+﻿@model List<Instructore>
+@{
+    ViewData["Title"] = "Instructore List";
+}
+
+<h1>Instructores</h1>
+<a href="/Instructore/Add" class="btn btn-success">New</a>
+<a href="/instructore/search" class="btn btn-success">Search</a>
+<table class="table table-bordered table-hover text-center">
+    <thead>
+    <tr>
+        <td>id</td>
+        <td>Name</td>
+        <td>Address</td>
+        <td>Salary</td>
+        <td></td>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach(var i in Model)
+    {
+        <tr>
+        <td><a href="@Url.Action("Details","Instructore",new {id=i.Id})">@i.Id</a></td>
+        <td>@i.Name</td>
+        <td>@i.Address</td>
+        <td>@i.Salary</td>
+                <td><a href="/Instructore/delete/@i.Id">Delete</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+
